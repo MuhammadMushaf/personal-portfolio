@@ -1,0 +1,69 @@
+<div class="max-w-4xl mx-auto animate-fade-in">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+    <div>
+      <h1 class="text-4xl font-bold mb-2">Resume</h1>
+      <p class="text-muted">A printable overview of my career and skills.</p>
+    </div>
+    <app-button variant="primary">Download PDF</app-button>
+  </div>
+
+  <!-- Printable Resume Container -->
+  <div class="bg-surface p-8 md:p-12 border border-border rounded-lg shadow-sm font-sans text-foreground">
+    
+    <!-- Header -->
+    <div class="border-b border-border pb-6 mb-6">
+      <h1 class="text-3xl font-bold mb-2">John Doe</h1>
+      <h2 class="text-xl text-primary font-medium mb-4">Senior Software Engineer</h2>
+      <div class="flex flex-wrap gap-4 text-sm text-muted">
+        <span>hello@example.com</span>
+        <span>•</span>
+        <span>github.com/johndoe</span>
+        <span>•</span>
+        <span>linkedin.com/in/johndoe</span>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="mb-8">
+      <h3 class="text-lg font-bold uppercase tracking-wider mb-4 border-b border-border/50 pb-1">Experience</h3>
+      
+      <div class="mb-6">
+        <div class="flex justify-between items-baseline mb-1">
+          <h4 class="font-bold">Backend Engineer (Contract) — canairy.co</h4>
+          <span class="text-sm text-muted">May 2026 - Present</span>
+        </div>
+        <ul class="list-disc list-inside text-sm text-muted space-y-1">
+          <li>Designed and implemented secure data pipelines for patient telemetry.</li>
+          <li>Ensured strict HIPAA compliance across all REST endpoints.</li>
+        </ul>
+      </div>
+
+      <div class="mb-6">
+        <div class="flex justify-between items-baseline mb-1">
+          <h4 class="font-bold">Full Stack Engineer — Iron Logic</h4>
+          <span class="text-sm text-muted">2024 - 2026</span>
+        </div>
+        <ul class="list-disc list-inside text-sm text-muted space-y-1">
+          <li>Architected scalable microservices to support 100k+ daily active users.</li>
+          <li>Optimized database queries, reducing average API response times by 40%.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div>
+      <h3 class="text-lg font-bold uppercase tracking-wider mb-4 border-b border-border/50 pb-1">Skills</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-muted">
+        <div>
+          <strong class="text-foreground block mb-1">Backend & Databases</strong>
+          Java, Spring Boot, Node.js, PostgreSQL, Kafka, Redis
+        </div>
+        <div>
+          <strong class="text-foreground block mb-1">Frontend & Cloud</strong>
+          Angular, TypeScript, Tailwind, AWS, Docker, CI/CD
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

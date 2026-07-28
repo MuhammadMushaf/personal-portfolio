@@ -1,0 +1,135 @@
+    <!-- Hero Section -->
+    <section class="flex flex-col items-start justify-center min-h-[70vh] max-w-4xl animate-fade-in mb-24">
+      <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight mb-6 text-foreground">
+        Building <span class="text-primary">scalable systems</span><br/>with Java and Angular.
+      </h1>
+      
+      <p class="text-xl text-muted mb-10 max-w-3xl leading-relaxed">
+        Senior Software Engineer | 6+ years full-stack | Now focused on backend architecture at scale.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+        <a routerLink="/projects" class="w-full sm:w-auto"><app-button variant="primary" class="w-full">View My Work</app-button></a>
+        <a href="https://drive.google.com/file/d/1Pnxyi7Ql21Y9oIa4SSs2Akl2sXNnZ-Qq" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto"><app-button variant="ghost" class="w-full">Download Resume</app-button></a>
+      </div>
+      
+      <div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce hidden md:block text-muted opacity-50">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="mb-32">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-bold">Featured Projects</h2>
+        <a routerLink="/projects" class="text-primary hover:text-primaryHover transition-colors flex items-center gap-1 text-sm font-medium">
+          View all <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        @for (project of featuredProjects; track project.id) {
+          <app-card class="flex flex-col h-full cursor-pointer hover:-translate-y-1 transition-transform duration-300" [routerLink]="['/projects', project.id]">
+            <div class="mb-3">
+              <h3 class="text-xl font-bold text-foreground">{{ project.title }}</h3>
+            </div>
+            
+            <p class="text-xs md:text-sm text-primary mb-2 font-medium">{{ project.role }} &nbsp;•&nbsp; {{ project.status }}</p>
+            <p class="text-muted text-sm italic mb-4">"{{ project.shortProblem }}"</p>
+            
+            <p class="text-sm text-foreground/80 font-medium mb-6 flex-1">{{ project.impact[0] }}</p>
+
+            <div class="flex flex-wrap gap-2 mt-auto mb-4">
+              @for (tech of project.techStack.slice(0, 4); track tech) {
+                <app-tag>{{ tech }}</app-tag>
+              }
+              @if (project.techStack.length > 4) {
+                <app-tag>+{{ project.techStack.length - 4 }}</app-tag>
+              }
+            </div>
+            
+            <div class="mt-4 pt-4 border-t border-border flex items-center justify-between group">
+              <span class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Learn More</span>
+              <svg class="text-muted group-hover:text-primary transition-transform group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </div>
+          </app-card>
+        }
+      </div>
+    </section>
+
+    <!-- Skills Snapshot -->
+    <section class="mb-32">
+      <h2 class="text-3xl font-bold mb-8">Technical Snapshot</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-foreground/80 border-b border-border pb-2">Backend</h3>
+          <div class="flex flex-wrap gap-2">
+            <app-tag>Java 17+</app-tag>
+            <app-tag>Spring Boot</app-tag>
+            <app-tag>Node.js</app-tag>
+            <app-tag>PostgreSQL</app-tag>
+            <app-tag>MySQL</app-tag>
+            <app-tag>REST APIs</app-tag>
+            <app-tag>GraphQL (Apollo)</app-tag>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-foreground/80 border-b border-border pb-2">Frontend</h3>
+          <div class="flex flex-wrap gap-2">
+            <app-tag>Angular</app-tag>
+            <app-tag>TypeScript</app-tag>
+            <app-tag>RxJS / Signals</app-tag>
+            <app-tag>Tailwind CSS</app-tag>
+            <app-tag>CMS / Admin Panels</app-tag>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-foreground/80 border-b border-border pb-2">Tools & Cloud</h3>
+          <div class="flex flex-wrap gap-2">
+            <app-tag>AWS (EC2, S3, RDS)</app-tag>
+            <app-tag>Docker</app-tag>
+            <app-tag>Kubernetes</app-tag>
+            <app-tag>Git / Nx</app-tag>
+            <app-tag>Payment Integration</app-tag>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-foreground/80 border-b border-border pb-2">Concepts</h3>
+          <div class="flex flex-wrap gap-2">
+            <app-tag>Microservices</app-tag>
+            <app-tag>System Design</app-tag>
+            <app-tag>API Design</app-tag>
+            <app-tag>Distributed Systems</app-tag>
+            <app-tag>Agile / Scrum</app-tag>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Snippet -->
+    <section class="mb-32 p-8 md:p-12 rounded-2xl bg-surface border border-border">
+      <h2 class="text-2xl font-bold mb-4">Current Focus</h2>
+      <p class="text-muted leading-relaxed mb-6 max-w-3xl">
+        After 6+ years building full-stack applications, I am heavily leaning into my passion for backend architecture. I love solving complex distributed systems problems, 
+optimizing database queries, and designing scalable microservices. Currently, I am refining my system design skills and continuously expanding my expertise in building scalable, high-performance software.
+      </p>
+      <a routerLink="/about" class="text-primary hover:text-primaryHover font-medium inline-flex items-center gap-1 transition-colors">
+        Read my full story <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </section>
+
+    <!-- CTA Footer -->
+    <section class="text-center py-20">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's work together.</h2>
+      <p class="text-xl text-muted mb-10 max-w-2xl mx-auto">
+        Whether you have a complex backend problem to solve or an engineering team to scale, I'd love to chat.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="mailto:mushafyounus.work@gmail.com">
+          <app-button variant="primary">Send me an email</app-button>
+        </a>
+        <a href="https://www.linkedin.com/in/mushaf-younus-a04998208/" target="_blank">
+          <app-button variant="ghost">Connect on LinkedIn</app-button>
+        </a>
+      </div>
+    </section>

@@ -1,0 +1,64 @@
+<div class="animate-fade-in">
+  <h1 class="text-4xl font-bold mb-4">Projects</h1>
+  <p class="text-xl text-muted mb-12 max-w-2xl">A collection of systems I've built, focusing on backend architecture, performance, and scalability.</p>
+  
+  <!-- Filter/Sort -->
+  <div class="flex flex-wrap items-center gap-3 mb-12 pb-6 border-b border-border">
+    <span class="text-sm font-medium text-muted mr-1">Filter by:</span>
+    <button (click)="activeFilter.set(null)" 
+            [class.bg-primary]="activeFilter() === null"
+            [class.text-white]="activeFilter() === null"
+            [class.border-primary]="activeFilter() === null"
+            class="px-3 py-1 text-xs md:text-sm bg-surface text-foreground border border-border rounded-full hover:border-primary transition-colors">
+      All
+    </button>
+    
+    @for (tag of uniqueTags(); track tag) {
+      <button (click)="activeFilter.set(tag)"
+              [class.bg-primary]="activeFilter() === tag"
+              [class.text-white]="activeFilter() === tag"
+              [class.border-primary]="activeFilter() === tag"
+              class="px-3 py-1 text-xs md:text-sm bg-surface text-foreground border border-border rounded-full hover:border-primary transition-colors">
+        {{ tag }}
+      </button>
+    }
+  </div>
+
+  <!-- Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8 relative min-h-[400px]">
+    @for (project of filteredProjects(); track project.id) {
+      <app-card class="flex flex-col h-full cursor-pointer hover:-translate-y-1 transition-transform duration-300" [routerLink]="['/projects', project.id]">
+        
+        <div class="mb-3">
+          <h3 class="text-xl font-bold text-foreground">{{ project.title }}</h3>
+        </div>
+        
+        <p class="text-xs md:text-sm text-primary mb-2 font-medium">{{ project.role }} &nbsp;•&nbsp; {{ project.status }}</p>
+        <p class="text-muted text-sm italic mb-4">"{{ project.shortProblem }}"</p>
+        
+        <p class="text-sm text-foreground/80 font-medium mb-6 flex-1">{{ project.impact[0] }}</p>
+
+        <div class="flex flex-wrap gap-2 mt-auto mb-4">
+          @for (tech of project.techStack.slice(0, 4); track tech) {
+            <app-tag>{{ tech }}</app-tag>
+          }
+          @if (project.techStack.length > 4) {
+            <app-tag>+{{ project.techStack.length - 4 }}</app-tag>
+          }
+        </div>
+        
+        <div class="mt-4 pt-4 border-t border-border flex items-center justify-between group">
+          <span class="text-sm font-medium text-muted group-hover:text-primary transition-colors">Learn More</span>
+          <svg class="text-muted group-hover:text-primary transition-transform group-hover:translate-x-1" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+
+      </app-card>
+    }
+    
+    @if (filteredProjects().length === 0) {
+      <div class="absolute inset-0 flex items-center justify-center text-muted">
+        No projects found for "{{ activeFilter() }}".
+      </div>
+    }
+  </div>
+</div>
